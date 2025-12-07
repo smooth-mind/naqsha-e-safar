@@ -22,6 +22,7 @@ uv sync
 uv run ipython kernel install --user --env VIRTUAL_ENV $(pwd)/.venv --name=naqsha-e-safar
 
 # 3. Run the './src/preprocessing.ipynb' Jupyter Notebook
+
 # Select the `.venv` interpreter and click 'Run All' inside the Notebook
 uv run --with jupyter jupyter lab
 # Or (w/ VS Code)
@@ -30,6 +31,12 @@ code .
 
 ## TODOs
 
+<details>
+
+<summary>Prior Weeks</summary>
+
+#### Week 1
+
 - [ ] ~~Data Downloading/Aggregation~~
   - [x] Population density - Worldpop
     - [ ] ~~Isolate Lahore's data~~
@@ -37,7 +44,7 @@ code .
   - [x] Lahore `osmnx` graph analysis
   - [ ] ~~Lahore's public transport routes via CityLines~~
 
----
+#### Week 2
 
 - [x] Identify all the latitude-longitude sets that lie within Lahore's
       boundaries
@@ -49,12 +56,32 @@ code .
       checking Google Maps~~
   - ~~Search for 'bus station' 'bus stop', 'bus terminal', 'metro station'~~
 
----
+#### Week 3
 
-- [ ] See if Rehman's script (`speedodata` branch) can be developed further
-- [ ] Copy over Speedo routes manually, in the same 'style' as how CityLines'
+- [x] See if Rehman's script (`speedodata` branch) can be developed further
+- [x] Copy over Speedo routes manually, in the same 'style' as how CityLines'
       `lahore_sections.geojson` is arrayed (dataset \#4)
-- [ ] Build a list of points by cross-referencing PMA's PDF (dataset \#5)
+- [ ] ~~Build a list of points by cross-referencing PMA's PDF (dataset \#5)~~
+
+#### Week 4
+
+- [x] Build graph by aggregating numerous datasets
+  - [x] Convert route b/w two consecutive stops to edges (perhaps w/ a higher
+        weight?)
+  - [x] Quantize nodes to the population density of their nearest lat-long from
+        amongst the population density dataset
+- [ ] [WIP] **Community density problem?**
+  - [x] Louvain
+
+</details>
+
+#### Week 5
+
+_Goal: find a neighbourhood w/ a high population density but poor public
+transport i.e a subgraph that is densely connected within some boundary (small
+diameter), has lots of people, and has very little public transport stops_
+
+- [ ] Map DBSCAN to graphs
 
 ## Datasets
 
